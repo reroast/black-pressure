@@ -2,33 +2,29 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>검은 수압: 해구</title>
-<meta name="description" content="1990년대 레이캐스팅 FPS 스타일의 1인칭 탐험 게임. 침수된 심해 기지를 한 층씩 내려가며 지도를 채우고, 기어를 모으고, 심연의 여왕을 쓰러뜨린다.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<meta name="description" content="침수된 심해 기지를 한 층씩 내려가며 지도를 채우고 보스를 쓰러뜨리는 1인칭 레트로 슈터.">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css"></head><body>
 <div id="app">
- <div id="view"><canvas id="cv" aria-label="게임 화면"></canvas><div id="hurt"></div><div id="inv"></div>
+ <div id="view" tabindex="-1"><canvas id="cv" aria-label="게임 화면"></canvas><div id="hurt"></div><div id="inv"></div>
   <canvas id="map" hidden></canvas><div id="msg" role="status"></div><div id="hint"></div>
-  <div id="arenab" hidden></div><div id="banner"><h2></h2><p></p></div><div id="fade"></div><div id="boss" hidden>심연의 여왕<i><b></b></i></div>
-  <div id="touch"><div id="stick"></div><button id="tf">발사</button><button id="tu">열기</button><button id="tw">무기</button><button id="tg">기어</button><button id="tm">근접</button><button id="tr">재장전</button><button id="tp" aria-label="일시정지">II</button></div>
-  <section class="scr" id="title">
-   <h1>검은 수압<br>해구</h1>
-   <p>수심 4,000m 기지와 연락이 끊겼다. 사다리를 타고 한 층씩 내려갈수록 지도는 넓어지고 놈들은 커진다. 탄은 늘 모자라다. 비틀대는 놈은 렌치로 끝내야 산다.</p>
-   <div class="row"><button class="hot" id="cont" hidden>이어하기<small></small></button>
-   <button data-d="0">견습 정비공<small>피해가 적음</small></button><button data-d="1" id="d1">숙련 정비공<small>보통 난이도</small></button><button data-d="2">심해의 악몽<small>적이 강하고 빠름</small></button></div>
-   <dl id="ctl"><dt>W A S D</dt><dd>이동, Shift로 달리기</dd><dt>마우스, ← →</dt><dd>시점 회전</dd><dt>클릭, Space</dt><dd>발사, R 재장전</dd><dt>F, 우클릭</dt><dd>근접, 비틀대는 적 마무리</dd><dt>E</dt><dd>문, 수상한 벽, 사다리</dd><dt>1~4, 휠</dt><dd>무기 교체</dd><dt>I</dt><dd>기어 (5칸 장착, B1 작업대에서 강화)</dd><dt>M</dt><dd>전체 지도 · 휠로 확대/축소, 드래그로 이동 (Tab 미니맵)</dd><dt>Esc</dt><dd>일시정지 · 밝기 · 설정</dd></dl>
-  </section>
-  <section class="scr full" id="mapv" hidden><h2>지도</h2><canvas id="pmap"></canvas><small id="pinfo"></small><div class="mbar"><button id="mzin" aria-label="확대">＋</button><button id="mzout" aria-label="축소">－</button><button id="mfit">전체 보기</button><button id="mcur">현재 위치</button><button class="hot" id="mclose">닫기 · M</button></div></section>
-  <section class="scr full" id="pause" hidden><h2>일시정지</h2><label for="bri"><span>밝기</span><input type="range" id="bri" min="60" max="220" value="115"></label>
-   <label for="sens"><span>마우스 감도</span><input type="range" id="sens" min="20" max="250" value="100"></label>
-   <label for="vol"><span>효과음</span><input type="range" id="vol" min="0" max="100" value="70"></label>
-   <label for="mus"><span>음악</span><input type="range" id="mus" min="0" max="100" value="45"></label>
-   <div class="row"><button class="hot" id="resume">계속하기</button><button id="retry">마지막 체크포인트에서 다시</button><button id="quit">처음 화면으로</button></div></section>
-  <section class="scr full" id="gear" hidden><h2 id="gh">기어</h2><p id="gsub"></p><div id="mats"></div><div id="craft"></div><div id="slots"></div><div id="glist"></div><div class="row"><button class="hot" id="gclose">닫기</button></div></section>
-  <section class="scr full" id="end" hidden><h2 id="eh"></h2><p id="ep"></p><dl id="es"></dl><div class="row"><button class="hot" id="next"></button></div></section>
+  <div id="arenab" hidden></div><div id="banner"><h2></h2><p></p></div><div id="fade"></div><div id="intro" hidden><canvas id="ic" width="240" height="135" aria-label="하강"></canvas></div><div id="boss" hidden>심연의 여왕<i><b></b></i></div>
+  <textarea id="kin" tabindex="-1" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="게임 키 입력"></textarea><div id="touch"><div id="stick"></div><button id="tf">발사</button><button id="tu">열기</button><button id="tw">무기</button><button id="tg">기어</button><button id="tm">근접</button><button id="tr">장전</button><button id="tq" hidden>작살</button><button id="tp" aria-label="일시정지">II</button></div>
+  <section class="scr" id="title"><h1 aria-label="검은 수압: 해구"><canvas id="logo" width="300" height="150"></canvas></h1>
+   <div class="menu"><button id="cont" hidden>이어하기<small></small></button><button data-d="0" id="d1">새로 시작</button><button data-d="1" id="dhc">하드코어<small id="hcs"></small></button><button id="topt">설정</button></div><div id="ctl" hidden></div></section>
+  <section class="scr full" id="mapv" hidden><div class="bar"><h2 id="pinfo"></h2><button id="mzin" aria-label="확대">+</button><button id="mzout" aria-label="축소">-</button><button id="mfit">전체</button><button id="mcur">현재</button><button class="hot" id="mclose">닫기</button></div><canvas id="pmap"></canvas>
+   <div class="leg"><span><i style="background:#ffd38a"></i>사다리</span><span><i style="background:#6fe8dc"></i>저장</span><span><i style="background:#ffb45c"></i>작업대</span><span><i style="background:#8aff6a"></i>토관</span><span><i style="background:#b880ff"></i>봉인</span><span><i style="background:#ff3a2a"></i>아레나</span><span><i style="background:#ff5ad0"></i>지름길</span><span><i style="background:#fff0a0"></i>새 길</span></div></section>
+  <section class="scr full" id="pause" hidden><div class="pz">
+   <div class="pzl"><h2 id="pfl"></h2><p id="pst"></p>
+    <nav class="menu"><button id="resume">계속<small></small></button><button id="pomap">지도<small id="pkm"></small></button><button id="poinv">인벤토리<small id="pki"></small></button><button id="retry">다시 시도</button><button id="quit">나가기</button></nav></div>
+   <div class="pzr panel"><div class="ptabs"><button data-pt="0" class="on">화면</button><button data-pt="1">조작</button></div>
+    <div class="pp" id="pp0"><label for="bri"><span>밝기</span><input type="range" id="bri" min="60" max="220" value="115"><output id="obri"></output></label><label for="sens"><span>감도</span><input type="range" id="sens" min="20" max="250" value="100"><output id="osens"></output></label><label for="vol"><span>효과음</span><input type="range" id="vol" min="0" max="100" value="70"><output id="ovol"></output></label><label for="mus"><span>음악</span><input type="range" id="mus" min="0" max="100" value="45"><output id="omus"></output></label><button id="scrreset">초기화</button></div>
+    <div class="pp" id="pp1" hidden><div id="kbl"></div><button id="kbreset">초기화</button></div></div>
+  </div></section>
+  <section class="scr full" id="gear" hidden><div class="gtop"><h2 id="gh">기어</h2><p id="gsub"></p><div id="mats"></div><div id="gtabs"></div><button class="hot" id="gclose" aria-label="닫기">X</button></div>
+   <div id="gpane"><div id="gleft" class="panel"><div id="slots"></div><div class="sb" id="gsb"><div class="sbv" id="glist"></div></div></div><div id="gdet" class="panel"></div></div><div class="sb panel" id="csb" hidden><div class="sbv" id="craft"></div></div></section>
+  <section class="scr full" id="end" hidden><h2 id="eh"></h2><p id="ep"></p><dl id="es" class="panel"></dl><div class="menu"><button id="next"></button></div></section>
  </div>
- <div id="hud"><div id="hp"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#f1ece0"/><path d="M14 50A26 26 0 0 1 10 24" fill="none" stroke="#ff6a52" stroke-width="7"/><path d="M11 22A26 26 0 1 1 54 50" fill="none" stroke="#0c3a3c" stroke-width="4"/><path id="ndl" d="M31 34L34 10L37 34Z" fill="#2a0703"/><circle cx="34" cy="34" r="5" fill="#2a0703"/></svg><span><small>체력</small><span class="num" id="hpn">50</span></span></div>
-  <div><span><small>방호</small><span class="num" id="arn">0</span></span></div><div id="wp"></div>
-  <div id="keys"><b id="kr" title="산호 열쇠"></b><b id="kk" title="청색 열쇠"></b></div>
-  <div id="am"><span><small id="amt">예비 탄창 2</small><span class="num" id="amn">12</span></span></div></div>
+ <canvas id="hud" role="img"></canvas>
 </div>
 <script src="js/game.js"></script></body></html>
