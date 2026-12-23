@@ -349,7 +349,7 @@ const WN=['렌치','리벳건','쌍작살포','전류 절단기'],AN=['','리벳
 LV.push({n:'하수구',sewer:1,w:47,h:27,amb:[.16,.25,.14],fog:[10,24,8],
  rooms:[[2,3,6,6,3,2],[7,6,16,2,2,1],[22,2,12,12,3,2],[33,6,8,2,2,1],[40,3,6,6,3,2],[27,13,2,9,2,1],[22,21,12,5,3,2],[35,22,5,3,4,0]],vault:[{m1:12,m2:12,m3:3}],deco:{},
  put:{'@':'27,8',O:'3,4 44,4 31,24',N:'24,4 31,4 24,11 31,11',y:'2,3 45,3 22,13 33,2 22,25 33,25 36,24',M:'34,23',V:'38,23',X3:'36,22 39,24',t:'27,2',c:'26,8 30,7',v:'12,6',p:'36,6',l:'25,23',j:'29,9',a:'6,8 41,8',h:'7,3',s:'23,24',e:'32,21'},
- gear:'5,7,ripper 43,7,heart'});const SEW=3;
+ gear:'5,7,ripper 43,7,heart'});
 const MAGB=[0,12,4,8],RTB=[0,1.05,1.35,1.5];let MAG=[...MAGB],RT=[...RTB],HPM=50;
 const EN={x:{n:'철갑 집게왕',hp:650,sp:1.15,r:.55,h:.99,dmg:18,cd:2.2,boss:1},u:{n:'산란 어미',hp:360,sp:.9,r:.45,h:.95,z:.05,dmg:10,cd:4.2,boss:1,sh:1},p:{n:'가시복어',hp:40,sp:1.6,r:.34,h:.62,z:.32,dmg:16,cd:1},n:{n:'익사 잠수부',hp:90,sp:1.3,r:.32,h:.98,dmg:13,cd:2.4,sh:1,o:'o4',v:9},v:{n:'굴착 장어',hp:55,sp:3.2,r:.34,h:.5,dmg:9,cd:.9},q:{n:'방패게',hp:170,sp:1,r:.46,h:.86,dmg:15,cd:1.8},c:{n:'집게꾼',hp:48,sp:2.6,r:.4,h:.8,dmg:11,cd:1},l:{n:'초롱잡이',hp:65,sp:1.6,r:.34,h:.98,dmg:11,cd:1.9,sh:1,o:'o1',v:5.5},j:{n:'종해파리',hp:130,sp:1.2,r:.38,h:.9,z:.05,dmg:11,cd:2.4,sh:3,o:'o2',v:4.6},W:{n:'여왕',hp:1100,sp:1.35,r:.75,h:.99,dmg:13,cd:1.6,sh:7,o:'o3',v:5}};
 Object.assign(EN,{i:{n:'거울 해파리',hp:900,sp:1.1,r:.5,h:1.2,z:.18,dmg:11,cd:2.4,boss:1,main:1,sh:3,o:'o7',v:6},f:{n:'방전 가오리',hp:1000,sp:1.7,r:.6,h:.82,z:.32,dmg:13,cd:2,boss:1,main:1,sh:3,o:'o8',v:7.5},
@@ -422,6 +422,33 @@ for(const[k,h]of Object.entries({i:1900,f:2600,W:2150,ht:2300,m:1800,d:2000,g:21
 /* v33: B1 arena, B1 mid-boss room, B1 workbench; a spare in the B2 arena */
 LV[0].put.F='17,17 17,9 34,21';LV[1].put.F='18,15';
 const TH=[{hp:1,dm:1,sub:{n:'l',p:'v',j:'l',o:'c',w:'l'}},{hp:1.25,dm:1.15,sub:{w:'j'}},{hp:1.45,dm:1.2,mut:.55},{hp:1.5,dm:1.3},{hp:1.75,dm:1.6,mut:.7}];
+/* ---------- v37: four sewers, one under each floor. own map, own dwellers, own finds; no way across between them ---------- */
+const SWL={0:3,1:5,2:6,4:7},SWF=[['c','v'],['l','p'],['o','w'],0,['mw','cl']];
+{const B=(fl,o)=>{LV[SWL[fl]]={n:`B${fl==4?4:fl+1} 하수구`,sewer:1,fl,deco:{},nof:[],...o}};
+ /* B1: one long canal with chambers on both banks */
+ B(0,{w:46,h:26,amb:[.17,.27,.15],fog:[10,26,8],
+  rooms:[[2,10,6,6,1,1],[7,12,32,2,2,1],[12,2,10,8,3,1],[16,9,2,4,2,1],[24,16,12,8,3,1],[29,13,2,4,2,1],[38,9,6,8,2,1],[12,16,8,6,2,1],[15,13,2,4,2,1],[23,4,6,4,4,0],[39,18,5,4,1,1]],vault:[{m1:10,m2:8,m3:1}],
+  put:{'@':'4,12',O:'2,12',N:'13,3 20,3 25,22 34,17 42,10',M:'22,5',S:'41,17',X3:'27,4 27,7 40,21 42,21',m1:'13,8 25,17 33,22 13,20 24,5 39,15',m2:'20,8 34,21 18,17 24,6 43,15',H:'26,5',A:'26,6',a:'5,14 21,12 35,23 13,17',s:'18,20 42,14',h:'4,10 19,6',e:'33,17',y:'2,10 2,15 12,2 21,9 24,23 35,16 43,9 38,16 12,21 23,7',t:'19,16 28,4 39,18',
+   c:'16,5 20,12 31,20',v:'29,19 35,13 41,12'},gear:'41,20,ripper'});
+ /* B2: a hot main with six side basins */
+ B(1,{w:52,h:32,amb:[.36,.23,.13],fog:[32,15,6],
+  rooms:[[22,24,7,6,1,0],[24,16,3,9,5,0],[4,14,44,3,2,0],[4,3,8,9,1,0],[7,11,2,4,2,0],[15,3,9,8,5,0],[18,10,2,5,2,0],[28,3,9,8,1,0],[31,10,2,5,2,0],[40,3,8,9,5,0],[43,11,2,4,2,0],[5,19,10,9,1,0],[9,16,2,4,2,0],[36,19,10,9,1,0],[40,16,2,4,2,0],[31,20,4,5,4,0],[16,21,4,4,1,0]],vault:[{m1:12,m2:12,m3:3}],
+  put:{'@':'25,27',O:'25,29',N:'5,4 22,4 35,4 46,4 6,26 44,26',M:'35,22',S:'15,22',V:'32,22',X3:'33,21 33,23 17,22 18,23 45,20',m1:'10,4 16,9 29,9 41,10 13,20 37,26 18,22',m2:'10,10 23,9 36,9 46,10 13,27 45,24 23,25',a:'22,28 5,15 46,15 30,4',s:'41,4 14,26 28,26',e:'16,4 6,20 17,24',h:'28,24 47,14 37,20',H:'18,21',t:'22,24 28,29 4,3 23,3 28,3 47,3 4,11 47,11 5,27 45,27 36,19 4,14 47,16 16,21',y:'31,24 14,19 15,14',
+   l:'8,8 33,7 40,23',p:'19,6 43,7 10,23 14,15 36,15'}});
+ /* B3: a brood nest, chamber after chamber */
+ B(2,{w:56,h:40,amb:[.34,.17,.33],fog:[34,9,30],
+  rooms:[[2,2,7,7,3,2],[8,4,8,2,3,2],[15,2,12,11,3,2],[19,12,2,6,3,2],[12,17,14,9,3,2],[6,20,7,2,3,2],[2,16,5,10,7,2],[25,20,8,2,3,2],[32,14,13,13,3,2],[37,8,2,7,3,2],[32,2,14,7,7,2],[44,19,6,2,3,2],[49,15,5,10,3,2],[18,25,2,6,3,2],[12,30,16,8,7,2],[49,26,5,5,4,2],[29,31,5,5,3,2]],vault:[{m1:14,m2:12,m3:4}],
+  put:{'@':'4,5',O:'2,5',N:'25,3 13,24 43,25 44,3 13,36 3,17',M:'51,25',S:'28,33',X3:'50,28 52,28 50,30 52,30 32,32 32,34 3,24 45,7',m1:'16,11 24,18 33,25 33,7 50,16 14,31 4,24',m2:'25,11 13,18 43,15 44,7 53,24 26,37 5,17',a:'7,7 25,25 33,3 25,31',s:'16,3 44,20 13,33',e:'5,19 34,15 51,28 20,37',h:'7,3 24,24 52,16 26,36',H:'51,29',A:'33,33',t:'2,2 26,2 12,17 44,14 32,2 53,15 27,30 29,31',y:'2,8 15,12 25,17 32,26 45,8 49,24 12,37 2,25 49,30',
+   o:'21,7 18,21 38,20',w:'23,22 39,5 51,20 20,34'},gear:'31,33,heart'});
+ /* B4: a black ring of halls with one way in */
+ B(4,{w:62,h:46,amb:[.17,.2,.31],fog:[6,8,20],
+  rooms:[[2,2,12,8,7,3],[22,2,14,8,6,3],[44,2,14,8,8,3],[2,18,12,10,8,3],[22,18,14,10,7,3],[44,18,14,10,6,3],[2,36,12,8,6,3],[22,36,14,8,8,3],[44,36,14,8,7,3],[13,5,10,2,7,3],[35,5,3,2,7,3],[13,22,10,2,7,3],[35,39,10,2,7,3],[7,9,2,10,7,3],[50,9,2,10,7,3],[7,27,2,10,7,3],[50,27,2,10,7,3],[28,27,2,10,7,3],[28,9,2,3,7,3],[15,37,6,6,4,3],[38,8,5,5,6,3],[37,5,8,2,7,3]],vault:[{m1:16,m2:14,m3:6}],
+  put:{'@':'4,40',O:'2,40',N:'3,3 34,3 56,3 3,26 34,26 56,26 23,42 56,42',M:'21,39',S:'43,8',X3:'16,38 18,38 16,41 18,41 39,9 41,9 39,11 41,11 29,10 57,37',m1:'12,3 23,9 45,3 12,19 23,19 45,27 34,42 45,42',m2:'12,8 34,8 57,8 12,26 23,26 57,19 34,37 45,37',a:'12,42 24,3 46,8 24,24 55,23',s:'4,20 45,19 35,41 17,42',e:'12,37 33,20 56,37 17,38 40,12',h:'5,42 3,8 46,26 33,42 24,37',H:'17,39 40,10',A:'17,40',t:'2,2 35,9 57,2 13,18 22,27 44,27 13,36 35,36 57,43 15,37 38,8',y:'2,43 13,9 22,2 44,9 2,18 35,18 57,18 22,36 44,36 20,42 50,14 7,14',
+   mw:'9,22 28,5 51,23 29,40',cl:'8,6 50,6 28,22 51,40'}})}
+/* the state a floor starts with */
+const newCH=n=>({seen:new Uint8Array(LV[n].w*LV[n].h),got:new Set(),unl:new Set(),sec:new Set(),dead:new Set(),keys:{},brk:new Set(),pz:new Set(),lit:new Set(),jb:new Set()});
+/* saves from when all floors shared one sewer: that map is gone, the key and whoever stood in it are not */
+function sewOld(s){const o=s.ch[3];s={...s,ch:s.ch.slice()};if(!o)return s;s.ch[3]=null;s.inv={...s.inv,skey:1};if(s.lv==3){const j=SWL[o.j]!=null?o.j:0;s.lv=SWL[j];s.via='sew'+j;s.ch[s.lv]={seen:'0'.repeat(LV[s.lv].w*LV[s.lv].h),got:[],unl:[],sec:[],dead:[],keys:{}}}return s}
 let SWJ=0,SWK=null,DK=0,DKT=0,CRC=[],CRK={};
 const hsh=e=>(((e.x|0)*7+(e.y|0)*13)%20)/20;
 /* the room something belongs to; a spot in a doorway counts for the room beside it */
@@ -455,7 +482,7 @@ function homeOf(x,y){const w=M.w,u=x|0,v=y|0;let r=RID[v*w+u];if(r>=0)return r;f
 /* whatever moved it, a leap, a dodge, a blast, it stays at home. the sewer has no such borders */
 function keepIn(e){if(M.sewer||e.home==null||e.home<0)return;const c=(e.y|0)*M.w+(e.x|0);if(RID[c]==e.home){e.ox=e.x;e.oy=e.y;return}if(e.ox!=null&&!solid(e.ox,e.oy)){e.x=e.ox;e.y=e.oy;if(e.st=='leap')e.t=9;e.dg=0}}
 function foe(e,sum){let k=e.k;const th=TH[M&&M.sewer?SWJ:lv]||TH[0];
- if(M&&M.sewer&&SWK&&!EN[k].boss)k=SWK[((e.x|0)+(e.y|0))%SWK.length];else if(!(M&&M.sewer)&&th.sub&&th.sub[k])k=th.sub[k];
+ if(!sum&&M&&M.sewer&&SWK&&!EN[k].boss)k=SWK[((e.x|0)+(e.y|0))%SWK.length];else if(!(M&&M.sewer)&&th.sub&&th.sub[k])k=th.sub[k];
  const E0=EN[k];const big=E0.main||E0.sec||k=='W';let hp=E0.hp*(big?BHP[lv]||1:th.hp),dm=big?1+(BHP[lv]-1||0)*.5:th.dm;e.k=k;e.tier=tierOf(k);
  if(th.mut&&!sum&&!E0.boss&&'cvlqpnj'.includes(k)&&hsh(e)<th.mut){e.mut=1;hp*=1.3;dm*=1.15}
  if(sum){e.sum=1;hp*=.7}
@@ -520,7 +547,7 @@ let L,G,M,block,door,seen,lm,LW,bfs,ents=[],shots=[],parts=[],P,lv=0,diff=1,mode
 const LS=6;
 const cells=s=>s.split(' ').map(a=>a.split(',').map(Number));
 function load(i,title,via){
- lv=i;M=LV[i];MD={};FMT=0;FR=new Set();FCL=[];RPL=[];SEAL={on:0};LIFT={};LN=0;HK=null;if(P)P.yk=null;CRC=[];CRK={};RBC=[];GTC=[];VGC=[];PGC=[];VLN=0;gateTex();DK=DKT=0;if(M.sewer){const j=via&&/^sew\d/.test(via)?+String(via).slice(3):CH[i]&&CH[i].j||0;SWJ=j;if(CH[i])CH[i].j=j;SWK=[['c','v'],['l','p'],['o','w'],['c'],['mw','cl']][j]||['c']}const{w,h}=M,C=title?null:CH[i];L=new Uint8Array(w*h).fill(1);G={f:new Uint8Array(w*h)};block=new Uint8Array(w*h);seen=C?C.seen:new Uint8Array(w*h);RID=new Int8Array(w*h).fill(-1);setRoom(-1);door={};ents=[];shots=[];parts=[];bossE=null;stats={k:0,kt:0,s:0,st:0,t:0};
+ lv=i;M=LV[i];MD={};FMT=0;FR=new Set();FCL=[];RPL=[];SEAL={on:0};LIFT={};LN=0;HK=null;if(P)P.yk=null;CRC=[];CRK={};RBC=[];GTC=[];VGC=[];PGC=[];VLN=0;gateTex();DK=DKT=0;if(M.sewer){SWJ=M.fl;SWK=SWF[SWJ]}const{w,h}=M,C=title?null:CH[i];L=new Uint8Array(w*h).fill(1);G={f:new Uint8Array(w*h)};block=new Uint8Array(w*h);seen=C?C.seen:new Uint8Array(w*h);RID=new Int8Array(w*h).fill(-1);setRoom(-1);door={};ents=[];shots=[];parts=[];bossE=null;stats={k:0,kt:0,s:0,st:0,t:0};
  for(const[x,y,a,b,t]of M.rooms)for(let v=y-1;v<=y+b;v++)for(let u=x-1;u<=x+a;u++)L[v*w+u]=t;
  M.rooms.forEach(([x,y,a,b,t,f],n)=>{for(let v=y;v<y+b;v++)for(let u=x;u<x+a;u++){L[v*w+u]=0;G.f[v*w+u]=f;RID[v*w+u]=n}})
  furnish(i,M,L);bossGate(i,M,L,!title&&bgOpen(i));
@@ -539,25 +566,25 @@ function load(i,title,via){
    else if(k=='FU'){block[c]=1;e.solid=1;e.fuse=1;e.h=.99;lamps.push([x+.5,y+.9,[1,.6,1.35]])}
    else if(k=='G'){block[c]=1;e.solid=1;e.bench=1;e.h=.72;lamps.push([x+.5,y+.5,[1,.7,.35]])}
    else if(k=='K'){block[c]=1;e.solid=1;e.cp=1;e.h=.98;lamps.push([x+.5,y+.5,[.3,1,.95]]);capMount(e,c)}
-   else if(k=='Z'||k=='U'||k=='O'){block[c]=1;e.solid=1;e.lad=k;e.h=k=='U'?.98:k=='O'?.86:.82;if(k=='O'){e.oi=oc++;if(M.sewer&&e.oi==3)e.oi=4;for(const[d,ox,oy]of[[1,1,0],[-1,-1,0],[w,0,1],[-w,0,-1]])if(L[c+d]&&!(L[c+d]>9&&L[c+d]<14)){e.wq=[-ox,-oy,x+.5,y+.5];e.x+=ox*.38;e.y+=oy*.38;break}}lamps.push([x+.5,y+.5,k=='O'?[.45,1,.3]:[.35,.9,.85]])}
+   else if(k=='Z'||k=='U'||k=='O'){block[c]=1;e.solid=1;e.lad=k;e.h=k=='U'?.98:k=='O'?.86:.82;if(k=='O'){e.oi=oc++;for(const[d,ox,oy]of[[1,1,0],[-1,-1,0],[w,0,1],[-w,0,-1]])if(L[c+d]&&!(L[c+d]>9&&L[c+d]<14)){e.wq=[-ox,-oy,x+.5,y+.5];e.x+=ox*.38;e.y+=oy*.38;break}}lamps.push([x+.5,y+.5,k=='O'?[.45,1,.3]:[.35,.9,.85]])}
    else if(k=='N'){block[c]=1;e.solid=1;e.nest=1;e.h=.78;lamps.push([x+.5,y+.5,[.5,1,.35]])}
    else if(k=='t'||k=='y'){block[c]=1;e.solid=1;e.h=.98;lamps.push([x+.5,y+.5,k=='t'?[1.15,.62,.42]:[.4,.95,.95]])}
    else if(k=='b'){block[c]=1;e.hp=20;e.h=.62;e.r=.28}
    else if(EN[k]){if(title||(C&&C.dead.has(e.id)))continue;Object.assign(e,{E:EN[k],hp:EN[k].hp*[.8,1,1.25][diff],st:'idle',t:0,cd:R()*1.5,ph:R()*9,h:EN[k].h,r:EN[k].r});stats.kt++;foe(e);if(k=='W')bossE=e}
-   else{if(C&&C.got.has(e.id)||k=='GUN'&&P&&P.own[1]&&!title||k=='F'&&(title||kfDone()))continue;e.item=1;e.h=k=='2'||k=='3'?.34:.36}
+   else{if(C&&C.got.has(e.id)||k=='V'&&INV.slots>5||k=='GUN'&&P&&P.own[1]&&!title||k=='F'&&(title||kfDone()))continue;e.item=1;e.h=k=='2'||k=='3'?.34:.36}
    ents.push(e)}}}
 
  for(const q of M.sc||[]){const op=C&&C.pz.has('SC:'+(q[1]*w+q[0]));for(const c of scC(q))L[c]=op?0:[31,34,37][q[2]]}
  if(M.hw&&C&&C.pz.has('HS'))L[M.hw[1]*w+M.hw[0]]=0;
  bossRoom();if(!title){jbPlace(C);scPlace();scTick()}
  // baked coloured light
- if(M.gear&&!title)for(const t of M.gear.split(' ')){const[x,y,gid]=t.split(','),c=+y*w+ +x,id='Q:'+c;if(C&&C.got.has(id))continue;ents.push({k:'Q',x:+x+.5,y:+y+.5,item:1,id,gid,h:.42})}
+ if(M.gear&&!title)for(const t of M.gear.split(' ')){const[x,y,gid]=t.split(','),c=+y*w+ +x,id='Q:'+c;if(C&&C.got.has(id)||M.sewer&&INV.own[gid]!=null||M.sewer&&(INV.fz||[]).includes(gid))continue;ents.push({k:'Q',x:+x+.5,y:+y+.5,item:1,id,gid,h:.42})}
  {const q=M.bg&&M.bg.gate,z=mainPos(i);if(q){const g=q[q.length>>1],f=M.bg.free.map(c=>c).concat([[g[0],g[1]-1]]);const s=[[0,-1],[0,1]].map(o=>[g[0]+o[0],g[1]+o[1]]).filter(c=>!L[c[1]*w+c[0]]);for(const c of s)lamps.push([c[0]+.5,c[1]+.5,[1.1,.4,.3]])}if(z&&!M.sewer&&!title){const n=RID[(z[1]|0)*w+(z[0]|0)],r=M.rooms[n];if(r)for(const c in door){const D=door[c],u=D.x,v=D.y;if(L[c]!=10||u<r[0]-1||u>r[0]+r[2]||v<r[1]-1||v>r[1]+r[3])continue;for(const o of[1,-1,w,-w])if(!L[+c+o])lamps.push([(+c+o)%w+.5,((+c+o)/w|0)+.5,[1,.3,.22]])}}}
  LW=w*LS;lm=new Float32Array(LW*h*LS*3);
  for(let o=0;o<lm.length;o+=3){lm[o]=M.amb[0];lm[o+1]=M.amb[1];lm[o+2]=M.amb[2]}
  WL=new Float32Array(LW*h*LS);for(const[a,c,q]of lamps)for(let y=Math.max(0,(c-6.5)*LS|0);y<Math.min(h*LS,(c+6.5)*LS);y++)for(let x=Math.max(0,(a-6.5)*LS|0);x<Math.min(LW,(a+6.5)*LS);x++){const u=(x+.5)/LS,v=(y+.5)/LS,t=L[(v|0)*w+(u|0)];if(t&&t<10)continue;const dx=u-a,dy=v-c,d=dx*dx+dy*dy;const vis=d<42?lampVis(u,v,a,c):0;if(vis<1&&d<26&&RID[(v|0)*w+(u|0)]>=0&&RID[(v|0)*w+(u|0)]==RID[(c|0)*w+(a|0)]){const z=y*LW+x,k=.5*(1-d/26)*(1-vis);if(k>WL[z])WL[z]=k}if(vis){const s=1.5/(1+d*.45)*(1-d/42)*vis,o=(y*LW+x)*3;lm[o]+=q[0]*s;lm[o+1]+=q[1]*s;lm[o+2]+=q[2]*s}}
  wsAll();lmB=lm.slice();lit=[];if(!title&&C){if(!C.jb)C.jb=new Set();ROOMF=roomsWithFoes();for(const n of C.lit)lightRoom(n,.35);for(const n of C.jb)lightRoom(n,.6)}else ROOMF=new Set();AR=title||!M.arena?null:{...M.arena,on:0,wave:0,t:0,done:C&&C.arena};
- if(P&&!title&&via){const w2=M.w;let a=null;if(via=='up')a=ents.find(e=>e.lad=='Z');if(via=='sewo')a=ents.find(e=>e.lad=='O');else if(via&&String(via).startsWith('sew')){const j=+String(via).slice(3);a=ents.find(e=>e.lad=='O'&&e.oi==j)}
+ if(P&&!title&&via){const w2=M.w;let a=null;if(via=='up')a=ents.find(e=>e.lad=='Z');if(via=='sewo')a=ents.find(e=>e.lad=='O');else if(via&&String(via).startsWith('sew')){a=ents.find(e=>e.lad=='O')}
   if(via&&String(via).startsWith('cp')){const rr=+String(via).slice(2);a=ents.find(e=>e.cp&&RID[(e.y|0)*w2+(e.x|0)]==rr)||ents.find(e=>e.cp)}if(a){const c=(a.y|0)*w2+(a.x|0);const cq=a.cp&&a.cn!=null?capCell(a,a.cn):null;for(const n of cq?[(cq.y|0)*w2+(cq.x|0)]:[c+1,c-1,c+w2,c-w2])if(!L[n]&&!block[n]){P.x=n%w2+.5;P.y=(n/w2|0)+.5;P.a=Math.atan2(P.y-a.y,P.x-a.x);break}}
   else{const u=ents.find(e=>e.lad=='U');P.a=u?Math.atan2(P.y-u.y,P.x-u.x):i==2||!i?-PI/2:0}}
  bfs=new Int16Array(w*h);flood();if(P&&!title){const r0=RID[(P.y|0)*w+(P.x|0)];if(r0>=0){setRoom(r0);const[x,y,a,b]=M.rooms[r0];for(let v=y-1;v<=y+b;v++)for(let u=x-1;u<=x+a;u++)seen[v*w+u]=1}}}
@@ -884,13 +911,13 @@ function sbInit(root){if(root.sbi)return;root.sbi=1;const v=root.querySelector('
 function sbUpd(root){sbInit(root);const v=root.querySelector('.sbv'),t=root.querySelector('.sbt'),h=root.querySelector('.sbh'),ov=v.scrollHeight-v.clientHeight;root.classList.toggle('ovf',ov>2);if(ov<=2)return;const th=Math.max(30,t.clientHeight*v.clientHeight/v.scrollHeight);h.style.height=th+'px';h.style.transform=`translateY(${(t.clientHeight-th)*v.scrollTop/ov}px)`}
 
 let SWT=2;
-function sewTick(dt){if((SWT-=dt)>0)return;SWT=rnd(2.6,4.4);ents=ents.filter(e=>!(e.E&&e.st=='dead'&&e.t>3));if(ents.filter(e=>e.E&&e.hp>0&&e.st!='dead').length>=9)return;
+function sewTick(dt){if((SWT-=dt)>0)return;SWT=rnd(2.6,4.4)*[1,1,1.8,1,1.6][SWJ];ents=ents.filter(e=>!(e.E&&e.st=='dead'&&e.t>3));if(ents.filter(e=>e.E&&e.hp>0&&e.st!='dead').length>=[9,9,7,9,8][SWJ])return;
  const ns=ents.filter(e=>e.nest&&Math.hypot(e.x-P.x,e.y-P.y)>4.5);if(!ns.length)return;const n=ns[R()*ns.length|0],w=M.w,c=(n.y|0)*w+(n.x|0),op=[c+1,c-1,c+w,c-w].filter(q=>!L[q]&&!block[q]);if(!op.length)return;const q=op[R()*op.length|0];
  const k=(SWK||['c'])[R()*(SWK||['c']).length|0],E=EN[k],e={k,x:q%w+.5,y:(q/w|0)+.5,E,hp:E.hp*[.8,1,1.25][diff],st:'chase',t:0,cd:1+R(),ph:R()*9,h:E.h,r:E.r};foe(e);ents.push(e);burst(e.x,e.y,0xff60ff90,14);sfx(k,e)}
 function checkpoint(){SNAP=snapshot('cp'+curRoom);store.set('ch',SNAP);sfx('secret');banner('체크포인트','저장')}
-const ladBoss=()=>CH[lv==2?4:lv+1]&&lv!=SEW?null:ents.find(o=>o.E&&(o.E.main||o.k=='W')&&o.hp>0&&!o.ill&&o.st!='dead');
-function climb(e){if(fadeing)return;if(e.lad=='O'&&!M.sewer&&lockedO(e)){if(hasSK())unlockO(e);else{say(`잠김 · 열쇠 조각 ${INV.kf||0}/3`);sfx('lock');sfx('clang',e);P.shk=Math.max(P.shk,.15)}return}if(e.gr>.35)return;if(e.lad=='Z'){const b=ladBoss();if(b){say('보스 처치 필요');sfx('lock');return}}let n=e.lad=='Z'?(lv==2?4:lv+1):lv==4?2:lv-1,via=e.lad=='Z'?'down':'up';if(e.lad=='O'){if(M.sewer){if(!CH[e.oi]){say('막힘');sfx('lock');return}n=e.oi;via='sewo'}else{n=SEW;via='sew'+lv}}fadeing=1;sfx('door');$('fade').style.opacity=1;setTimeout(()=>{enter(n,via);fadeing=0;$('fade').style.opacity=0},380)}
-function enter(n,via){if(CH[lv]&&mode!='title'&&L){CH[lv].keys=P.keys;CH[lv].L=L}const first=!CH[n];if(first)CH[n]={seen:new Uint8Array(LV[n].w*LV[n].h),got:new Set(),unl:new Set(),sec:new Set(),dead:new Set(),keys:{},brk:new Set(),pz:new Set(),lit:new Set(),jb:new Set()};P.keys=CH[n].keys;P.cap=null;BGT=0;if(via=='sewo')CH[n].pz.add('OU');shots=[];load(n,false,via);
+const ladBoss=()=>CH[lv==2?4:lv+1]?null:ents.find(o=>o.E&&(o.E.main||o.k=='W')&&o.hp>0&&!o.ill&&o.st!='dead');
+function climb(e){if(fadeing)return;if(e.lad=='O'&&!M.sewer&&lockedO(e)){if(hasSK())unlockO(e);else{say(`잠김 · 열쇠 조각 ${INV.kf||0}/3`);sfx('lock');sfx('clang',e);P.shk=Math.max(P.shk,.15)}return}if(e.gr>.35)return;if(e.lad=='Z'){const b=ladBoss();if(b){say('보스 처치 필요');sfx('lock');return}}let n=e.lad=='Z'?(lv==2?4:lv+1):lv==4?2:lv-1,via=e.lad=='Z'?'down':'up';if(e.lad=='O'){if(M.sewer){n=M.fl;via='sewo'}else{n=SWL[lv];via='sew'+lv}}fadeing=1;sfx('door');$('fade').style.opacity=1;setTimeout(()=>{enter(n,via);fadeing=0;$('fade').style.opacity=0},380)}
+function enter(n,via){if(CH[lv]&&mode!='title'&&L){CH[lv].keys=P.keys;CH[lv].L=L}const first=!CH[n];if(first)CH[n]=newCH(n);P.keys=CH[n].keys;P.cap=null;BGT=0;if(via=='sewo')CH[n].pz.add('OU');shots=[];load(n,false,via);
  banner(LV[n].n,LV[n].sewer?(first?'':''):via=='sewo'?'':via=='up'?'':first&&n?'':via=='down'?'':'');SNAP=snapshot(via);store.set('ch',SNAP)}
 function front(){const d=ray(P.x,P.y,Math.cos(P.a),Math.sin(P.a));return d<1.6?hc:-1}
 function use(){setTimeout(pzKeep,0);if(P.cap){capExit();return}if(scBox()){scBoxUse(scBox());return}{const q=handle();if(q){hurtE(q,1,1);return}}if(lift()){trueEnd();return}{const jb=junction();if(jb&&!ladder()&&!bench()&&!capsule()&&!fuser()){repair(jb);return}}if(bench()){openGear(1);return}if(capsule()){capIn(capsule());return}if(fuser()){openGear(3);return}const ld=ladder();if(ld){climb(ld);return}const c=front(),D=door[c];if(c<0)return;if(L[c]==17){const cost=MD[c];if(!can(cost)){say('봉인 '+costTxt(cost));sfx('lock');return}for(const k in cost)INV.mat[k]-=cost[k];sinkGate(c);CH[lv].unl.add(c);sfx('forge');P.shk=.5;banner('봉인 해제','');flood();return}
@@ -1015,7 +1042,7 @@ function clearTick(dt){if((CLT-=dt)>0||M.sewer||!CH[lv])return;CLT=.3;scTick();l
 function jbTick(dt){for(const e of ents)if(e.k=='JB'&&R()<dt*1.6&&Math.hypot(e.x-P.x,e.y-P.y)<7)burst(e.x,e.y,R()<.5?0xff80e0ff:0xffffffff,4,.55,1.2)}
 /* sewer key */
 const SKC={m1:4,m2:3};
-const hasSK=()=>INV.skey||CH[SEW];
+const hasSK=()=>INV.skey;
 /* once the key is made, or three pieces are in hand, no more are needed */
 const kfDone=()=>hasSK()||(INV.kf||0)>=3;
 const canSK=()=>!hasSK()&&(INV.kf||0)>=3&&can(SKC);
@@ -1165,7 +1192,7 @@ function smSkin(e){const n=smNeed(),[a,b]=smState(scC(e.sc)[0]),hot=e.bz>0&&(e.b
   const sl=[...Array(n)].map((_,i)=>['m1',i<a]).concat([['m2',b]]),w=17,x0=32-(sl.length*w-1)/2;sl.forEach(([m,on],i)=>{const u=Math.round(x0+i*w);box(x,hot&&!on?'#ff3a2a':on?'#ffe08a':'#c99a55',u-1,21,17,21);box(x,on?'#3a2a14':'#05090a',u+1,23,13,17);x.globalAlpha=on?1:.3;x.drawImage(ICV[m],u+1,25,13,13);x.globalAlpha=1});
   box(x,'#0a1012',14,46,36,5);box(x,'#6a7a78',16,48,32,1);box(x,'#1a2628',18,54,28,10);for(let i=0;i<4;i++)box(x,full?'#6fe8dc':'#2a4244',20+i*7,56,4,6)})}
 /* ---------- v25: wall-mounted things are drawn flat on their wall, never through it ---------- */
-const lockedO=e=>e.lad=='O'&&(M.sewer?!CH[e.oi]:mode!='title'&&!(CH[lv]&&CH[lv].pz.has('OU')));
+const lockedO=e=>e.lad=='O'&&(!M.sewer&&mode!='title'&&!(CH[lv]&&CH[lv].pz.has('OU')));
 /* ---------- v28: things on walls are real solids: a round pipe and closed boxes, from any angle ---------- */
 const WBX={O:{d:.34},cp:{d:.5,hs:.231,hw:.27,z0:0,z1:.98,z:0,h:.98,c:3},sm:{d:.19,hs:.281,hw:.3,z0:.178,z1:.8,z:.16,h:.66,c:2},sj:{d:.15,hs:.175,hw:.21,z0:.355,z1:.745,z:.32,h:.46,c:1},jb:{d:.15,hs:.14,hw:.21,z0:.375,z1:.7075,z:.34,h:.42,c:0}};
 /* side faces: plain metal with a dark edge, a seam and a few vents */
@@ -1306,7 +1333,7 @@ let XFL=0,LUT=0;
 function xAdd(n,quiet){if(!(n>0)||lvl()>=XMAX)return;INV.xp=(INV.xp||0)+n;XFL=.35;let up=0;while(lvl()<XMAX&&INV.xp>=xNeed(lvl())){INV.xp-=xNeed(lvl());INV.lvl=lvl()+1;up++}if(lvl()>=XMAX)INV.xp=0;if(!up)return;applyGear(0);if(quiet)return;P.hp=Math.min(HPM,P.hp+2*up+8);LUT=2.2;const el=$('lvup');el.innerHTML=`<b>Lv ${lvl()}</b><span>체력 +${2*up} · 공격 +${3*up}%</span>`;el.className='';void el.offsetWidth;el.className='on';sfx('secret');sfx('forge');for(let i=0;i<26;i++){const a=i/26*PI*2;parts.push({x:P.x+Math.cos(a)*.7,y:P.y+Math.sin(a)*.7,z:rnd(.05,.4),c:R()<.5?0xff3ac8ff:0xffb0f0ff,s:rnd(.02,.05),l:1,m:1,vx:Math.cos(a)*.3,vy:Math.sin(a)*.3,vz:rnd(.5,1.2),up:1})}}
 function xKill(e){if(M.sewer||e.sum||e.ill||!e.E||e.xpd)return;e.xpd=1;xAdd(xVal(e.k,lv))}
 /* a save from before levels gets what its kills were worth */
-function xOld(){if(INV.xp!=null)return;INV.xp=0;INV.lvl=1;let n=0;CH.forEach((C,i)=>{if(!C||i==SEW)return;for(const id of C.dead){let k=id.split(':')[0];const s=TH[i]&&TH[i].sub;if(s&&s[k])k=s[k];n+=xVal(k,i)}});xAdd(n,1)}
+function xOld(){if(INV.xp!=null)return;INV.xp=0;INV.lvl=1;let n=0;CH.forEach((C,i)=>{if(!C||LV[i].sewer)return;for(const id of C.dead){let k=id.split(':')[0];const s=TH[i]&&TH[i].sub;if(s&&s[k])k=s[k];n+=xVal(k,i)}});xAdd(n,1)}
 function xTick(dt){if(XFL>0)XFL-=dt;if(LUT>0&&(LUT-=dt)<=0)$('lvup').className=''}
 /* ---------- v32: how enemies move. they go round things, take turns, come from the side and get out of the line of fire ---------- */
 const DPT=()=>DEP[M&&M.sewer?SWJ:lv]||0;
@@ -1438,15 +1465,15 @@ const fresh=()=>({x:0,y:0,a:0,vx:0,vy:0,hp:HPM,mag:[...MAG],rl:0,rh:0,mel:0,inv:
 function show(id){for(const i of['title','pause','end','gear','mapv'])$(i).hidden=i!=id;$('map').hidden=!!id||!showMap;menuFocus(id);if(!id||id=='gear'||id=='mapv')setTimeout(grab,0);if(id)$('hint').textContent='';$('touch').style.display=touch&&!id?'block':'none'}
 function go(){mode='play';for(const q of[0,80,260])setTimeout(()=>{if(mode=='play'&&!touch&&!document.hasFocus())grab()},q);REB=null;wantUn=document.pointerLockElement?wantUn:0;setTimeout(()=>{if(mode=='play'&&!locked&&canLock())say('클릭')},500);$('hud').style.visibility='';show('');for(const k in K)K[k]=0;firing=tfire=false;tmx=tmy=0;audio();lock()}
 function banner(h,p,gi){$('banner').classList.toggle('gi',!!gi);$('banner').firstChild.textContent=h;$('banner').lastChild.textContent=p||'';bT=3.2}
-function snapshot(via){return{v:20,hc:HC,inv:JSON.parse(JSON.stringify(INV)),lv,via,diff,playT,p:{hp:P.hp,ar:P.ar,own:[...P.own],am:{...P.am},mag:[...P.mag],w:P.w},ch:CH.map(C=>C&&{seen:Array.from(C.seen).join(''),got:[...C.got],unl:[...C.unl],sec:[...C.sec],dead:[...C.dead],keys:{...C.keys},arena:C.arena,j:C.j,brk:[...(C.brk||[])],pz:[...(C.pz||[])],lit:[...(C.lit||[])],jb:[...(C.jb||[])]})}}
-function restore(s){diff=1;HC=!!s.hc;playT=s.playT;INV=JSON.parse(JSON.stringify(s.inv||{own:{},eq:[],mat:{m1:0,m2:0,m3:0}}));applyGear(0);CH=s.ch.map((C,i)=>C&&{seen:Uint8Array.from(C.seen,ch=>ch=='1'?1:0),got:new Set(C.got),unl:new Set(C.unl),sec:new Set(C.sec),dead:new Set(C.dead),keys:{...C.keys},arena:C.arena,j:C.j,brk:new Set(C.brk||[]),pz:new Set(C.pz||[]),lit:new Set(C.lit||[]),jb:new Set(C.jb||[])});xOld();applyGear(0);if(!(s.v>=18))mig(CH,s.v);if(!(s.v>=19))keepOld(CH);CH.forEach((C,i)=>{if(!C)return;const n=LV[i].w*LV[i].h;if(C.seen.length<n){const q=new Uint8Array(n);q.set(C.seen);C.seen=q}});
+function snapshot(via){return{v:21,hc:HC,inv:JSON.parse(JSON.stringify(INV)),lv,via,diff,playT,p:{hp:P.hp,ar:P.ar,own:[...P.own],am:{...P.am},mag:[...P.mag],w:P.w},ch:CH.map(C=>C&&{seen:Array.from(C.seen).join(''),got:[...C.got],unl:[...C.unl],sec:[...C.sec],dead:[...C.dead],keys:{...C.keys},arena:C.arena,j:C.j,brk:[...(C.brk||[])],pz:[...(C.pz||[])],lit:[...(C.lit||[])],jb:[...(C.jb||[])]})}}
+function restore(s){if(!(s.v>=21))s=sewOld(s);diff=1;HC=!!s.hc;playT=s.playT;INV=JSON.parse(JSON.stringify(s.inv||{own:{},eq:[],mat:{m1:0,m2:0,m3:0}}));applyGear(0);CH=s.ch.map((C,i)=>C&&{seen:Uint8Array.from(C.seen,ch=>ch=='1'?1:0),got:new Set(C.got),unl:new Set(C.unl),sec:new Set(C.sec),dead:new Set(C.dead),keys:{...C.keys},arena:C.arena,j:C.j,brk:new Set(C.brk||[]),pz:new Set(C.pz||[]),lit:new Set(C.lit||[]),jb:new Set(C.jb||[])});xOld();applyGear(0);if(!(s.v>=18))mig(CH,s.v);if(!(s.v>=19))keepOld(CH);CH.forEach((C,i)=>{if(!C)return;const n=LV[i].w*LV[i].h;if(C.seen.length<n){const q=new Uint8Array(n);q.set(C.seen);C.seen=q}});
  P=fresh();Object.assign(P,{...s.p,own:[...s.p.own],am:{...s.p.am},mag:[...s.p.mag]});P.hp=String(s.via).startsWith('cp')?HPM:Math.max(30,P.hp);P.keys=CH[s.lv].keys;BGT=0;lv=s.lv;load(s.lv,false,s.via);if(String(s.via).startsWith('cp'))capOut();for(let i=0;i<CH.length;i++)if(CH[i]&&i!=lv)CH[i].L=buildL(i)}
 function buildL(i){const m=LV[i],a=new Uint8Array(m.w*m.h).fill(1);for(const[x,y,w,h,t]of m.rooms)for(let v=y-1;v<=y+h;v++)for(let u=x-1;u<=x+w;u++)a[v*m.w+u]=t;for(const[x,y,w,h]of m.rooms)for(let v=y;v<y+h;v++)for(let u=x;u<x+w;u++)a[v*m.w+u]=0;furnish(i,m,a);bossGate(i,m,a,bgOpen(i));for(const t in m.deco)for(const[x,y]of cells(m.deco[t]))if(a[y*m.w+x])a[y*m.w+x]=+t;for(const k of'DRBSXM')if(m.put[k])for(const[x,y]of cells(m.put[k]))a[y*m.w+x]={D:10,R:11,B:12,S:1,X:9,M:17}[k];const C=CH[i],pz=C&&C.pz||new Set(),bk=C&&C.brk||new Set();for(const[k,t]of[['CR',19],['RB',23],['GT',20],['ED',21],['TG',28],['VG',29],['PG',30]])if(m.put[k])for(const[x,y]of cells(m.put[k])){const c=y*m.w+x;a[c]=k=='GT'?(pz.has('SW')?10:20):k=='TG'?(pz.has('TG')?10:28):k=='VG'?(pz.has('VL')?10:29):k=='PG'?(pz.has('PL')?10:30):k=='ED'?(pz.has('ED:'+c)?10:21):bk.has(c)?0:t}for(const q of m.sc||[]){const op=pz.has('SC:'+(q[1]*m.w+q[0]));for(const c of scC(q,m))a[c]=op?0:[31,34,37][q[2]]}if(m.hw&&pz.has('HS'))a[m.hw[1]*m.w+m.hw[0]]=0;return a}
 function newGame(h){diff=1;HC=!!h;CH=[];INV={own:{},eq:[],mat:{m1:0,m2:0,m3:0}};applyGear(0);deaths=0;playT=0;P=fresh();lv=0;enter(0,'start');introPlay(go)}
 function title(){mode='title';bT=0;$('hud').style.visibility='hidden';PT=0;if(HK)HK=null;$('banner').style.opacity=0;P=fresh();load(0,true);P.x=17.6;P.y=20.7;P.w=1;Object.assign(P,{pain:0});for(const[k,x,y]of[['n',17.9,17.7],['q',19.1,18.5],['p',19.9,16.4]])ents.push({k,x,y,E:EN[k],hp:9,st:'chase',t:0,ph:R()*9,h:EN[k].h,r:.3,mx:9});
- const s=store.get('ch');SNAP=s;$('cont').hidden=!s;if(s)$('cont').lastChild.textContent=LV[s.lv].n.split(' ')[0]+' '+fmt(s.playT)+(s.hc?' 하드코어':'');const un=!!store.get('clear');$('dhc').disabled=!un;$('logo').classList.toggle('tru',!!store.get('true'));$('hcs').textContent=un?(store.get('hcclear')?'돌파':''):'잠김';unlock();show('title')}
+ const s=store.get('ch');SNAP=s;$('cont').hidden=!s;if(s)$('cont').lastChild.textContent=(s.lv==3&&!(s.v>=21)?'하수구':LV[s.lv].sewer?LV[s.lv].n:LV[s.lv].n.split(' ')[0])+' '+fmt(s.playT)+(s.hc?' 하드코어':'');const un=!!store.get('clear');$('dhc').disabled=!un;$('logo').classList.toggle('tru',!!store.get('true'));$('hcs').textContent=un?(store.get('hcclear')?'돌파':''):'잠김';unlock();show('title')}
 function finish(tr){mode='end';unlock();$('eh').textContent=tr?'진 엔딩':'탈출';$('ep').textContent='';
- $('es').innerHTML=[['시간',fmt(playT)],...LV.map((m,i)=>[m.n.split(' ')[0],pct(i)+'%']).filter((a,i)=>CH[i]),['레벨',lvl()],['기어',foundN()+' / '+baseN().length],['봉인',sealN()+' / 4'],['비밀',LV.reduce((a,m,i)=>a+secN(i)[0],0)+' / '+LV.reduce((a,m,i)=>a+secN(i)[1],0)],['사망',deaths]].map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('');$('next').textContent='처음으로';const first=!HC&&!store.get('clear');store.set(HC?'hcclear':'clear',1);if(HC)$('ep').textContent='하드코어 돌파';else if(first)$('ep').textContent='하드코어 해금';if(tr||HC){store.set('ch',null);SNAP=null}show('end')}
+ $('es').innerHTML=[['시간',fmt(playT)],...LV.map((m,i)=>[m.n.split(' ')[0],pct(i)+'%']).filter((a,i)=>CH[i]&&!LV[i].sewer),['하수구',Object.values(SWL).filter(i=>CH[i]).length+' / 4'],['레벨',lvl()],['기어',foundN()+' / '+baseN().length],['봉인',sealN()+' / 4'],['비밀',LV.reduce((a,m,i)=>a+secN(i)[0],0)+' / '+LV.reduce((a,m,i)=>a+secN(i)[1],0)],['사망',deaths]].map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('');$('next').textContent='처음으로';const first=!HC&&!store.get('clear');store.set(HC?'hcclear':'clear',1);if(HC)$('ep').textContent='하드코어 돌파';else if(first)$('ep').textContent='하드코어 해금';if(tr||HC){store.set('ch',null);SNAP=null}show('end')}
 $('next').onclick=()=>{if(mode=='deadend'&&HC){title();return}if(mode=='deadend'){deaths++;const d=deaths;restore(SNAP);deaths=d;go();banner(String(SNAP.via).startsWith('cp')?'부활':LV[lv].n,String(SNAP.via).startsWith('cp')?'':'')}else title()};
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!b.disabled)newGame(+b.dataset.d)});
 $('cont').onclick=()=>{const s=store.get('ch')||SNAP;if(!s)return;SNAP=s;restore(s);go();banner(LV[lv].n,'')};
@@ -1457,9 +1484,9 @@ function unlock(){if(document.pointerLockElement){wantUn=1;document.exitPointerL
 let fadeing=0;
 const totalCells=[],pct=i=>{const C=CH[i];if(!C)return 0;const m=LV[i],R2=m.rooms.filter((q,n)=>!isX(m,n));if(!totalCells[i]){let n=0;for(const[,,a,b]of R2)n+=a*b;totalCells[i]=n}let n=0;for(const[x,y,a,b]of R2)for(let v=y;v<y+b;v++)for(let u=x;u<x+a;u++)n+=C.seen[v*m.w+u];return Math.floor(n/totalCells[i]*100)};
 let MZ=8,MX=0,MY=0,mfirst=1;const MGAP=6;
-function mapLayout(){let ox=0;return LV.map((m,i)=>i).filter(i=>CH[i]).sort((a,b)=>(a==SEW)-(b==SEW)||a-b).map(i=>{const o={i,ox,oy:3};ox+=LV[i].w+MGAP;return o})}
+function mapLayout(){let ox=0;const o=[];for(const i of[0,1,2,4]){const j=SWL[i];if(!CH[i]&&!CH[j])continue;if(CH[i])o.push({i,ox,oy:3});if(CH[j])o.push({i:j,ox,oy:3+LV[i].h+MGAP});ox+=LV[i].w+MGAP}return o}
 function mapSize(){const c=$('pmap'),r=c.getBoundingClientRect(),dp=devicePixelRatio||1,w=Math.max(200,Math.round(r.width*dp)),h=Math.max(150,Math.round(r.height*dp));if(c.width!=w||c.height!=h){c.width=w;c.height=h;return 1}return 0}
-function mapFit(){const c=$('pmap'),lay=mapLayout(),W=lay.reduce((a,o)=>Math.max(a,o.ox+LV[o.i].w),0),H=Math.max(...lay.map(o=>LV[o.i].h))+3;MZ=Math.min(c.width/(W+2),c.height/(H+2));MX=(c.width-W*MZ)/2;MY=(c.height-H*MZ)/2-MZ}
+function mapFit(){const c=$('pmap'),lay=mapLayout(),W=lay.reduce((a,o)=>Math.max(a,o.ox+LV[o.i].w),0),H=Math.max(...lay.map(o=>o.oy+LV[o.i].h));MZ=Math.min(c.width/(W+2),c.height/(H+2));MX=(c.width-W*MZ)/2;MY=(c.height-H*MZ)/2-MZ}
 function mapFocus(){const c=$('pmap'),o=mapLayout().find(o=>o.i==lv),m=LV[lv];MZ=Math.min(c.width/(m.w+4),c.height/(m.h+6))*1.6;MX=c.width/2-(o.ox+P.x)*MZ;MY=c.height/2-(o.oy+P.y)*MZ}
 function mapZoom(f,px,py){const c=$('pmap');px=px??c.width/2;py=py??c.height/2;const z=clamp(MZ*f,2,70);f=z/MZ;MX=px-(px-MX)*f;MY=py-(py-MY)*f;MZ=z;drawChapters()}
 function drawChapters(){mapSize();const c=$('pmap'),x=c.getContext('2d'),s=MZ;x.fillStyle='#03141a';x.fillRect(0,0,c.width,c.height);
@@ -1612,5 +1639,5 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 function start(d){if(d&&d.ch&&!store.get('ch'))store.set('ch',d);title();hud();requestAnimationFrame(loop)}
 window.claude?.hot?.snapshot?.(()=>SNAP||{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-window.__bp={explode,get FCL(){return FCL},get FR(){return FR},filmTick,fenced,inR,get P(){return P},get ents(){return ents},get L(){return L},get door(){return door},get block(){return block},get M(){return M},get mode(){return mode},get stats(){return stats},EN,get AR(){return AR},get HC(){return HC},finish,get cfg(){return cfg},wallQ,get WS(){return WS},steer,wideTo,wayTo,sel,fire,tspr,xAdd,xVal,xNeed,lvl,xDmg,get HPM(){return HPM},handle,levTick,pzKeep,scPlace,scBox,scBoxUse,scLamps,scSides,smState,lockedO,openBG,bossCard,capIn,capOut,capDir,capExit,fuse,canF,fuseUI,FUSE,GEAR,gids,mainUp,mainPos,bgOpen,sees,front,CRAFT,CRG,get BRM(){return BRM},get LIFT(){return LIFT},liftAdd,sinkGate,openT,pause,go,mood,unstick,boxed,scC,scOpen,get MOOD(){return MOOD},MB,music,get ac(){return ac},scTick,scUse,secN,pct,mapDone,roomDone,bossLever,wallLever,openMap,get ROOMF(){return ROOMF},valve,seals,sealN,truthGate,trueEnd,lift,enter,split,get VLN(){return VLN},get PGC(){return PGC},hudDraw,say,banner,set HC(v){HC=v},furnish,fireHook,lightRoom,junction,repair,introPlay,pauseUI,get HK(){return HK},get KB(){return KB},snapshot,get CRC(){return CRC},get RBC(){return RBC},get GTC(){return GTC},get DK(){return DK},crack,shock,mirage,foe,gearUI,BAI,phase,get SEAL(){return SEAL},slam,brood,ICON,get MD(){return MD},SEW,sewTick,climb,get INV(){return INV},openGear,applyGear,gb,addGear,pop,arenaTick,newGame,ladder,restore,use,melee,get CH(){return CH},get lv(){return lv},get SNAP(){return SNAP},reload,hurtP,tick,K,LV,render,hurtE,get bfs(){return bfs}};
+window.__bp={SWL,get SWK(){return SWK},larvae,mapLayout,explode,get FCL(){return FCL},get FR(){return FR},filmTick,fenced,inR,get P(){return P},get ents(){return ents},get L(){return L},get door(){return door},get block(){return block},get M(){return M},get mode(){return mode},get stats(){return stats},EN,get AR(){return AR},get HC(){return HC},finish,get cfg(){return cfg},wallQ,get WS(){return WS},steer,wideTo,wayTo,sel,fire,tspr,xAdd,xVal,xNeed,lvl,xDmg,get HPM(){return HPM},handle,levTick,pzKeep,scPlace,scBox,scBoxUse,scLamps,scSides,smState,lockedO,openBG,bossCard,capIn,capOut,capDir,capExit,fuse,canF,fuseUI,FUSE,GEAR,gids,mainUp,mainPos,bgOpen,sees,front,CRAFT,CRG,get BRM(){return BRM},get LIFT(){return LIFT},liftAdd,sinkGate,openT,pause,go,mood,unstick,boxed,scC,scOpen,get MOOD(){return MOOD},MB,music,get ac(){return ac},scTick,scUse,secN,pct,mapDone,roomDone,bossLever,wallLever,openMap,get ROOMF(){return ROOMF},valve,seals,sealN,truthGate,trueEnd,lift,enter,split,get VLN(){return VLN},get PGC(){return PGC},hudDraw,say,banner,set HC(v){HC=v},furnish,fireHook,lightRoom,junction,repair,introPlay,pauseUI,get HK(){return HK},get KB(){return KB},snapshot,get CRC(){return CRC},get RBC(){return RBC},get GTC(){return GTC},get DK(){return DK},crack,shock,mirage,foe,gearUI,BAI,phase,get SEAL(){return SEAL},slam,brood,ICON,get MD(){return MD},sewTick,climb,get INV(){return INV},openGear,applyGear,gb,addGear,pop,arenaTick,newGame,ladder,restore,use,melee,get CH(){return CH},get lv(){return lv},get SNAP(){return SNAP},reload,hurtP,tick,K,LV,render,hurtE,get bfs(){return bfs}};
 }
