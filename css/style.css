@@ -128,3 +128,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:28px;border:0;background:#
 #title .menu button:focus::before{left:20px;top:calc(50% - 20px)}
 @media(max-height:760px){#title .menu{gap:8px}#title .menu button{min-height:46px;padding-block:3px}}
 @media(max-height:560px){#title .menu{gap:8px;grid-template-columns:1fr 1fr;width:min(660px,94vw)}#title .menu button{min-height:40px;padding-left:64px}}
+#lvup{position:absolute;left:0;right:0;top:56%;display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:4;text-shadow:3px 0 #000,-3px 0 #000,0 3px #000,0 -3px #000,3px 5px #000}
+#lvup.on{display:flex;animation:lvu 2.2s steps(22) both}#lvup b{font:700 48px/52px var(--b);color:#ffc83a}#lvup span{color:var(--bone)}
+@keyframes lvu{0%{transform:translateY(28px);opacity:0}10%{transform:none;opacity:1}80%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
+#view:has(#bcard.on) #lvup{visibility:hidden}
+#glv{color:#ffc83a;margin-right:auto;white-space:nowrap}#glv i{font-style:normal;color:#8fb3ad;margin-left:16px}.gtop h2{margin-right:12px}

@@ -8,7 +8,7 @@
 <div id="app">
  <div id="view" tabindex="-1"><canvas id="cv" aria-label="게임 화면"></canvas><div id="hurt"></div><div id="inv"></div>
   <canvas id="map" hidden></canvas><div id="msg" role="status"></div><div id="hint"></div>
-  <div id="arenab" hidden></div><div id="banner"><h2></h2><p></p></div><div id="fade"></div><div id="intro" hidden><canvas id="ic" width="240" height="135" aria-label="하강"></canvas></div><div id="bcard"></div><div id="boss" hidden>심연의 여왕<i><b></b></i></div>
+  <div id="arenab" hidden></div><div id="banner"><h2></h2><p></p></div><div id="fade"></div><div id="intro" hidden><canvas id="ic" width="240" height="135" aria-label="하강"></canvas></div><div id="bcard"></div><div id="lvup"></div><div id="boss" hidden>심연의 여왕<i><b></b></i></div>
   <textarea id="kin" tabindex="-1" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="게임 키 입력"></textarea><div id="touch"><div id="stick"></div><button id="tf">발사</button><button id="tu">열기</button><button id="tw">무기</button><button id="tg">기어</button><button id="tm">근접</button><button id="tr">장전</button><button id="tq" hidden>작살</button><button id="tp" aria-label="일시정지">II</button></div>
   <section class="scr" id="title"><h1 aria-label="검은 수압: 해구"><canvas id="logo" width="300" height="150"></canvas></h1>
    <div class="menu"><button id="cont" hidden>이어하기<small></small></button><button data-d="0" id="d1">새로 시작</button><button data-d="1" id="dhc">하드코어<small id="hcs"></small></button><button id="topt">설정</button></div><div id="ctl" hidden></div></section>
@@ -21,7 +21,7 @@
     <div class="pp" id="pp0"><label for="bri"><span>밝기</span><input type="range" id="bri" min="60" max="220" value="115"><output id="obri"></output></label><label for="sens"><span>감도</span><input type="range" id="sens" min="20" max="250" value="100"><output id="osens"></output></label><label for="vol"><span>효과음</span><input type="range" id="vol" min="0" max="100" value="70"><output id="ovol"></output></label><label for="mus"><span>음악</span><input type="range" id="mus" min="0" max="100" value="45"><output id="omus"></output></label><button id="scrreset">초기화</button></div>
     <div class="pp" id="pp1" hidden><div id="kbl"></div><button id="kbreset">초기화</button></div></div>
   </div></section>
-  <section class="scr full" id="gear" hidden><div class="gtop"><h2 id="gh">기어</h2><p id="gsub"></p><div id="mats"></div><div id="gtabs"></div><button class="hot" id="gclose" aria-label="닫기">X</button></div>
+  <section class="scr full" id="gear" hidden><div class="gtop"><h2 id="gh">기어</h2><p id="glv"></p><p id="gsub"></p><div id="mats"></div><div id="gtabs"></div><button class="hot" id="gclose" aria-label="닫기">X</button></div>
    <div id="gpane"><div id="gleft" class="panel"><div id="slots"></div><div class="sb" id="gsb"><div class="sbv" id="glist"></div></div></div><div id="gdet" class="panel"></div></div><div class="sb panel" id="csb" hidden><div class="sbv" id="craft"></div></div></section>
   <section class="scr full" id="end" hidden><h2 id="eh"></h2><p id="ep"></p><dl id="es" class="panel"></dl><div class="menu"><button id="next"></button></div></section>
  </div>
