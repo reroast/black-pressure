@@ -115,3 +115,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:28px;border:0;background:#
 @media(max-width:820px){.crow.fr{grid-template-columns:minmax(0,1fr)}.crow.fr button{grid-template-columns:minmax(0,1fr)}#bcard h2{font-size:48px;line-height:56px}#boss::before{left:-44px;width:36px;height:36px}}
 #boss.mn i,#boss.sc i{margin-top:12px}#boss.mn::before,#boss.sc::before{top:22px}#view:has(#boss:not([hidden])) #arenab{top:96px}
 .fr .cost{gap:4px 16px}.fr .cost .mi{width:24px;height:24px;vertical-align:-5px}
+ /* title and intro use the whole window: the status bar only exists while playing */
+#hud[style*="hidden"]{display:none}
+#title{overflow:hidden;gap:clamp(8px,3vh,28px)}#title h1{flex:0 1 450px;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
+#logo{width:auto!important;height:auto!important;max-width:min(900px,94vw);max-height:100%;aspect-ratio:2;flex:0 1 900px;object-fit:contain}#title .menu{flex:none}
+#title .menu{background:none;padding:0;gap:12px;justify-items:stretch;width:min(500px,90vw)}
+#title .menu button{--a:#c99a55;--bd:#4a3414;--f:#12393b;--g:#0c2c2e;min-height:60px;padding:8px 20px 8px 72px;background:repeating-conic-gradient(var(--f) 0 25%,var(--g) 0 50%) 0 0/4px 4px!important;box-shadow:inset 8px 0 0 var(--a),inset 12px 0 0 var(--bd),inset 0 4px 0 color-mix(in srgb,var(--a) 55%,var(--f)),inset 0 -4px 0 #020b0c,inset -4px 0 0 #020b0c,0 0 0 4px #020608,4px 8px 0 4px #02060899!important;color:var(--bone)}
+#title .menu button{white-space:nowrap}#title .menu button small{margin-left:auto;color:var(--a)}
+#title #cont{--a:#6fe8dc;--bd:#1d6a6b;--f:#12464a;--g:#0d383b}#title #d1{--a:#ff6a52;--bd:#7a2418;--f:#4a1e18;--g:#3a1612}#title #dhc{--a:#b880ff;--bd:#4a2a78;--f:#2a1c40;--g:#201430}#title #topt{--a:#e9bd6c;--bd:#7a5420;--f:#3a2e18;--g:#2c2212}
+#title .menu button:hover,#title .menu button:focus{color:#fff;filter:brightness(1.45)}#title .menu button:active{transform:translateY(4px)}
+#title .menu button:disabled{opacity:1;color:#8a7a9a;filter:saturate(.45) brightness(.75)}
+#title .menu button:focus::before{left:20px;top:calc(50% - 20px)}
+@media(max-height:760px){#title .menu{gap:8px}#title .menu button{min-height:46px;padding-block:3px}}
+@media(max-height:560px){#title .menu{gap:8px;grid-template-columns:1fr 1fr;width:min(660px,94vw)}#title .menu button{min-height:40px;padding-left:64px}}
