@@ -1158,15 +1158,15 @@ const capCell=(e,a)=>{const q=((Math.round(a/(PI/2))%4)+4)%4,w=M.w,x0=e.wq?e.wq[
 const capDir=()=>{const c=P.cap;if(!c||c.ph!='stay')return null;return c.e.cn!=null?Math.abs(wrapA(P.a-c.e.cn))<.95?capCell(c.e,c.e.cn):null:capCell(c.e,P.a)};
 const capSide=e=>{if(e.cn!=null)return capCell(e,e.cn);const a=Math.atan2(P.y-e.y,P.x-e.x);for(const o of[0,.8,-.8,1.6,-1.6,PI]){const q=capCell(e,a+o);if(q)return q}return{x:P.x,y:P.y,a}};
 function capIn(e){const s=capSide(e),f=e.cn!=null,a1=f?s.a:s.a+PI;P.cap={e,ph:'in',t:0,x0:P.x,y0:P.y,fx:e.x+Math.cos(s.a)*.72,fy:e.y+Math.sin(s.a)*.72,x1:s.x,y1:s.y,a0:P.a,da:s.a,tn:wrapA(a1-P.a),d:0,f:0,h0:P.hp};P.rl=0;P.mel=0;P.vx=P.vy=0;if(HK)HK=null;P.yk=null;e.k='KO';sfx('shutup')}
-function capOut(){const e=ents.filter(o=>o.cp).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(!e||Math.hypot(e.x-P.x,e.y-P.y)>2)return;const s=capSide(e);e.k='KO';P.cap={e,ph:'drain',t:0,x1:s.x,y1:s.y,da:s.a,d:1,f:1,h0:P.hp};P.x=e.x;P.y=e.y;P.a=s.a}
-function capExit(){const c=P.cap,q=capDir();if(!q){if(c&&c.ph=='stay'){sfx('lock');P.shk=Math.max(P.shk,.1)}return}c.ph='open';c.t=0;c.x1=q.x;c.y1=q.y;c.da=q.a;sfx('shutup')}
+function capOut(){const e=ents.filter(o=>o.cp).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(!e||Math.hypot(e.x-P.x,e.y-P.y)>2)return;const s=capSide(e);e.k='KO';P.cap={e,ph:'stay',t:0,x1:s.x,y1:s.y,da:s.a,d:1,f:1,h0:P.hp};P.x=e.x;P.y=e.y;P.a=s.a}
+function capExit(){const c=P.cap,q=capDir();if(!q){if(c&&c.ph=='stay'){sfx('lock');P.shk=Math.max(P.shk,.1)}return}c.ph='drain';c.t=0;c.b=0;c.x1=q.x;c.y1=q.y;c.da=q.a;sfx('p')}
 function capTick(dt){const c=P.cap,e=c.e,z=q=>q<0?0:q>1?1:q*q*(3-2*q);c.t+=dt;P.vx=P.vy=0;P.inv=Math.max(P.inv,.1);
  if(c.ph=='in'){const p=z(c.t/.38),q=z((c.t-.34)/.42);P.x=c.x0+(c.fx-c.x0)*p;P.y=c.y0+(c.fy-c.y0)*p;P.x+=(e.x-P.x)*q;P.y+=(e.y-P.y)*q;P.a=c.a0+c.tn*z(c.t/(e.cn!=null?.55:.32));P.walk+=dt*7;if(c.t>=.78){P.x=e.x;P.y=e.y;c.a2=P.a;c.ph='turn';c.t=0}}
  else if(c.ph=='turn'){const f=e.cn!=null;if(!f)P.a=c.a2+PI*z(c.t/.55);c.d=z((c.t-(f?0:.25))/.35);if(c.t>=(f?.42:.62)){c.ph='heal';c.t=0;c.h0=P.hp;c.T=P.hp<HPM?1.25:.5;c.d=1;sfx('shut');sfx('p')}}
  else if(c.ph=='heal'){const p=Math.min(1,c.t/c.T);c.f=z(p*1.15);P.hp=c.h0+(HPM-c.h0)*p;if((c.b=(c.b||0)-dt)<0){c.b=.22;sfx('drip')}if(p>=1){P.hp=HPM;P.gain=.6;P.byu=0;if(P.own[1])P.am.a=Math.max(P.am.a,24);if(P.own[2])P.am.s=Math.max(P.am.s,8);if(P.own[3])P.am.e=Math.max(P.am.e,16);SNAP=snapshot('cp'+curRoom);store.set('ch',SNAP);sfx('secret');c.ph='use';c.t=0;openGear(2)}}
- else if(c.ph=='use'){if(mode=='play'){c.ph=c.f>0?'drain':'stay';c.t=0}}
- else if(c.ph=='drain'){c.f=1-z(c.t/.55);if(c.t>=.55){c.f=0;c.ph='stay';c.t=0}}
- else if(c.ph=='stay'){P.x=e.x;P.y=e.y;if(c.t>.25&&mode=='play'&&(K[KB.fw]||K.ArrowUp||tmy<-.6)&&!c.wk){c.wk=1;capExit()}else if(!(K[KB.fw]||K.ArrowUp||tmy<-.6))c.wk=0}
+ else if(c.ph=='use'){if(mode=='play'){c.ph='stay';c.t=0}}
+ else if(c.ph=='drain'){c.f=1-z(c.t/.7);if((c.b=(c.b||0)-dt)<0){c.b=.12;sfx('drip')}if(c.t>=.7){c.f=0;c.ph='open';c.t=0;sfx('shutup')}}
+ else if(c.ph=='stay'){P.x=e.x;P.y=e.y}
  else if(c.ph=='open'){c.d=1-z(c.t/.35);if(c.t>=.35){c.ph='out';c.t=0;c.d=0}}
  else{const p=z(c.t/.5);P.x=e.x+(c.x1-e.x)*p;P.y=e.y+(c.y1-e.y)*p;P.walk+=dt*7;if(c.t>=.5){P.cap=null;e.k='K';P.x=c.x1;P.y=c.y1;flood()}}}
 /* the inside: a cylinder around the head. alpha 0 is open glass */
@@ -1194,7 +1194,7 @@ function capShell(C,hor,qx,qy,dx,dy){const c=P.cap;if(!c||mode=='dead')return;co
    else{const w=al>20?90:26,o=buf[i],n=256-w;buf[i]=(0xff000000|((o>>>16&255)*n+232*w>>8)<<16|((o>>>8&255)*n+240*w>>8)<<8|((o&255)*n+130*w>>8))>>>0}}}}
 /* the fluid */
 function capDraw(){const c=P.cap,B=(k,a,b,w,h)=>{cx.fillStyle=k;cx.fillRect(a|0,b|0,Math.ceil(w),Math.ceil(h))};
- if(c.f>0){const y=H-(H+8)*c.f,t=time*3;cx.globalAlpha=.42;for(let u=0;u<W;u+=4){const v=y+Math.sin(u*.05+t)*3;B('#2fb8b0',u,v,4,H-v)}cx.globalAlpha=.9;for(let u=0;u<W;u+=4)B('#d8fff8',u,y+Math.sin(u*.05+t)*3,4,2);cx.globalAlpha=.8;for(let i=0;i<26;i++){const u=(i*97.3+Math.sin(time*2+i)*6)%W,v=H-((time*(40+i%7*14)+i*53)%(H+10));if(v>y+4)B('#e8fffb',u,v,1+i%3,1+i%3)}cx.globalAlpha=1}
+ if(c.f>0){const y=H-(H+8)*c.f,t=time*3;cx.globalAlpha=c.ph=='stay'||c.ph=='use'?.26:.42;for(let u=0;u<W;u+=4){const v=y+Math.sin(u*.05+t)*3;B('#2fb8b0',u,v,4,H-v)}cx.globalAlpha=.9;for(let u=0;u<W;u+=4)B('#d8fff8',u,y+Math.sin(u*.05+t)*3,4,2);cx.globalAlpha=.8;for(let i=0;i<26;i++){const u=(i*97.3+Math.sin(time*2+i)*6)%W,v=H-((time*(40+i%7*14)+i*53)%(H+10));if(v>y+4)B('#e8fffb',u,v,1+i%3,1+i%3)}cx.globalAlpha=1}
  if(c.ph=='heal'){const n=16,f=P.hp/HPM,w=W*.4/n,y=H*.86;B('#020608',W*.3-3,y-3,W*.4+4,H*.05+6);for(let i=0;i<n;i++)B(i<f*n?'#6fe8dc':'#0f3a3c',W*.3+i*w,y,w-2,H*.05)}
  if(c.ph=='stay'){const q=capDir(),m=W/2|0,y=H*.5|0;cx.globalAlpha=.9;B(q?'#6fe8dc':'#5a6a68',m-1,y-1,2,2);if(q)for(let i=0;i<4;i++){B('#6fe8dc',m-6-i,y+7-i,2,2);B('#6fe8dc',m+4+i,y+7-i,2,2)}cx.globalAlpha=1}}
 S.KB=mk(56,110,x=>{box(x,'#0a1416',4,0,48,110);box(x,'#16282a',6,2,44,106);box(x,'#c99a55',4,8,48,4);box(x,'#c99a55',4,96,48,4)});
