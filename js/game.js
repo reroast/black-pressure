@@ -514,7 +514,7 @@ function load(i,title,via){
    else if(k=='t'||k=='y'){block[c]=1;e.solid=1;e.h=.98;lamps.push([x+.5,y+.5,k=='t'?[1.15,.62,.42]:[.4,.95,.95]])}
    else if(k=='b'){block[c]=1;e.hp=20;e.h=.62;e.r=.28}
    else if(EN[k]){if(title||(C&&C.dead.has(e.id)))continue;Object.assign(e,{E:EN[k],hp:EN[k].hp*[.8,1,1.25][diff],st:'idle',t:0,cd:R()*1.5,ph:R()*9,h:EN[k].h,r:EN[k].r});stats.kt++;foe(e);if(k=='W')bossE=e}
-   else{if(C&&C.got.has(e.id)||k=='GUN'&&P&&P.own[1]&&!title||k=='F'&&!title&&kfDone())continue;e.item=1;e.h=k=='2'||k=='3'?.34:.36}
+   else{if(C&&C.got.has(e.id)||k=='GUN'&&P&&P.own[1]&&!title||k=='F'&&(title||kfDone()))continue;e.item=1;e.h=k=='2'||k=='3'?.34:.36}
    ents.push(e)}}}
 
  for(const q of M.sc||[]){const op=C&&C.pz.has('SC:'+(q[1]*w+q[0]));for(const c of scC(q))L[c]=op?0:[31,34,37][q[2]]}
